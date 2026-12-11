@@ -1,4 +1,5 @@
-import api from './api'
+import http from './http'
+// import api from './api'
 
 /**
  * Obtiene todos los escritorios registrados en el sistema.
@@ -6,8 +7,9 @@ import api from './api'
  * @returns Lista de escritorios.
  */
 export async function fetchDesks() {
-  const response = await api.get('/desks')
-  return response.data
+  // const response = await api.get('/desks')
+  // return response.data
+  return http.get('/desks')
 }
 
 /**
@@ -18,8 +20,9 @@ export async function fetchDesks() {
  * @returns Lista de amenidades asociadas al escritorio.
  */
 export async function fetchDeskAmenities(deskId: string) {
-  const response = await api.get(`/desks/${deskId}/amenities`)
-  return response.data
+  // const response = await api.get(`/desks/${deskId}/amenities`)
+  // return response.data
+  return http.get(`/desks/${deskId}/amenities`)
 }
 
 /**
@@ -41,8 +44,9 @@ export async function createDesk(data: {
   posX: number
   posY: number
 }) {
-  const response = await api.post('/desks', data)
-  return response.data
+  // const response = await api.post('/desks', data)
+  // return response.data
+  return http.post('/desks', data)
 }
 
 /**
@@ -68,8 +72,9 @@ export async function updateDesk(
     posY: number
   }>,
 ) {
-  const response = await api.patch(`/desks/${id}`, data)
-  return response.data
+  // const response = await api.patch(`/desks/${id}`, data)
+  // return response.data
+  return http.patch(`/desks/${id}`, data)
 }
 
 /**
@@ -80,6 +85,7 @@ export async function updateDesk(
  * @returns La respuesta del servidor después de eliminar el escritorio.
  */
 export async function deleteDesk(id: string) {
-  const response = await api.delete(`/desks/${id}`)
-  return response.data
+  // const response = await api.delete(`/desks/${id}`)
+  // return response.data
+  return http.delete(`/desks/${id}`)
 }
