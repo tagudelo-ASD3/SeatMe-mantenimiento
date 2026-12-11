@@ -1,7 +1,7 @@
 /**
  * Cliente HTTP basado en la Fetch API del navegador.
  *
- * Reemplaza al cliente de axios (`api.ts`) durante la migración MIG-01 a MIG-04.
+ * Reemplazó al cliente de axios (`api.ts`), que se retiró en la fase MIG-04.
  * Devuelve directamente el cuerpo de la respuesta ya convertido desde JSON.
  */
 const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000'

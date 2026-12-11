@@ -1,5 +1,4 @@
 import http from './http'
-// import api from './api'
 
 /**
  * Obtiene todas las zonas registradas en el sistema.
@@ -7,8 +6,6 @@ import http from './http'
  * @returns Lista de zonas.
  */
 export async function fetchZones() {
-  // const response = await api.get('/zones')
-  // return response.data
   return http.get('/zones')
 }
 
@@ -23,8 +20,6 @@ export async function fetchZones() {
  * @returns Los datos de la zona creada.
  */
 export async function createZone(data: { name: string; description?: string; floor: number }) {
-  // const response = await api.post('/zones', data)
-  // return response.data
   return http.post('/zones', data)
 }
 
@@ -43,8 +38,6 @@ export async function updateZone(
   id: string,
   data: Partial<{ name: string; description: string; floor: number }>,
 ) {
-  // const response = await api.patch(`/zones/${id}`, data)
-  // return response.data
   return http.patch(`/zones/${id}`, data)
 }
 
@@ -56,7 +49,5 @@ export async function updateZone(
  * @returns La respuesta del servidor después de eliminar la zona.
  */
 export async function deleteZone(id: string) {
-  // const response = await api.delete(`/zones/${id}`)
-  // return response.data
   return http.delete(`/zones/${id}`)
 }
