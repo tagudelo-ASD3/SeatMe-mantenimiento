@@ -1,4 +1,4 @@
-import api from './api'
+import http from './http'
 
 /**
  * Crea una nueva reserva de escritorio.
@@ -17,8 +17,7 @@ export async function createReservation(data: {
   startTime: string
   endTime: string
 }) {
-  const response = await api.post('/reservations', data)
-  return response.data
+  return http.post('/reservations', data)
 }
 
 /**
@@ -27,8 +26,7 @@ export async function createReservation(data: {
  * @returns Lista de reservas pertenecientes al usuario autenticado.
  */
 export async function fetchMyReservations() {
-  const response = await api.get('/reservations/my')
-  return response.data
+  return http.get('/reservations/my')
 }
 
 /**
@@ -40,8 +38,7 @@ export async function fetchMyReservations() {
  * @returns Lista de reservas asociadas al escritorio en la fecha indicada.
  */
 export async function fetchDeskReservations(deskId: string, date: string) {
-  const response = await api.get(`/reservations/desk/${deskId}?date=${date}`)
-  return response.data
+  return http.get(`/reservations/desk/${deskId}?date=${date}`)
 }
 
 /**
@@ -52,8 +49,7 @@ export async function fetchDeskReservations(deskId: string, date: string) {
  * @returns Los datos de la reserva después de registrar el check-in.
  */
 export async function checkInReservation(id: string) {
-  const response = await api.patch(`/reservations/${id}/check-in`)
-  return response.data
+  return http.patch(`/reservations/${id}/check-in`)
 }
 
 /**
@@ -64,8 +60,7 @@ export async function checkInReservation(id: string) {
  * @returns Los datos de la reserva después de su cancelación.
  */
 export async function cancelReservation(id: string) {
-  const response = await api.patch(`/reservations/${id}/cancel`)
-  return response.data
+  return http.patch(`/reservations/${id}/cancel`)
 }
 
 /**
@@ -74,8 +69,7 @@ export async function cancelReservation(id: string) {
  * @returns Lista completa de reservas.
  */
 export async function fetchAllReservations() {
-  const response = await api.get('/reservations/all')
-  return response.data
+  return http.get('/reservations/all')
 }
 
 /**
@@ -86,8 +80,7 @@ export async function fetchAllReservations() {
  * @returns Los datos de la reserva después de su confirmación.
  */
 export async function confirmReservation(id: string) {
-  const response = await api.patch(`/reservations/${id}/confirm`)
-  return response.data
+  return http.patch(`/reservations/${id}/confirm`)
 }
 
 /**
@@ -98,6 +91,5 @@ export async function confirmReservation(id: string) {
  * @returns Los datos de la reserva después de marcarla como completada.
  */
 export async function completeReservation(id: string) {
-  const response = await api.patch(`/reservations/${id}/complete`)
-  return response.data
+  return http.patch(`/reservations/${id}/complete`)
 }
