@@ -31,12 +31,15 @@ interface Reservation {
   }
 }
 
+/** Claves de los filtros disponibles en el listado. */
+type FilterKey = 'all' | 'active' | 'past'
+
 const reservations = ref<Reservation[]>([])
 const loading = ref(true)
-const activeFilter = ref('all')
+const activeFilter = ref<FilterKey>('all')
 const toast = useToast()
 
-const filters = [
+const filters: { key: FilterKey; label: string }[] = [
   { key: 'all', label: 'Todas' },
   { key: 'active', label: 'Activas' },
   { key: 'past', label: 'Historial' },
@@ -51,7 +54,7 @@ const PAST_STATUSES = ['COMPLETED', 'CANCELLED']
  * Es la unica fuente de verdad de los estados por filtro: la consumen tanto
  * el listado filtrado como los contadores, para no duplicar la logica.
  */
-const filterPredicates: Record<string, (reservation: Reservation) => boolean> = {
+const filterPredicates: Record<FilterKey, (reservation: Reservation) => boolean> = {
   all: () => true,
   active: (reservation) => ACTIVE_STATUSES.includes(reservation.status),
   past: (reservation) => PAST_STATUSES.includes(reservation.status),
@@ -87,10 +90,24 @@ async function loadReservations() {
   }
 }
 
-const filteredReservations = computed(() => {
-  const matchesFilter = filterPredicates[activeFilter.value] ?? filterPredicates.all
-  return reservations.value.filter(matchesFilter)
-})
+const filteredReservations = computed(() =>
+  reservations.value.filter(filterPredicates[activeFilter.value]),
+)
+
+/**
+ * Numero de reservas que corresponde a cada filtro.
+ *
+ * Se restituye en mantenimiento correctivo: el template ya consumia este
+ * contador desde HU-05, pero su definicion se perdio al resolver una fusion
+ * con main, lo que rompia el render de la vista.
+ *
+ * @returns Mapa con la clave de cada filtro y su numero de reservas.
+ */
+const reservationCounts = computed<Record<FilterKey, number>>(() => ({
+  all: reservations.value.filter(filterPredicates.all).length,
+  active: reservations.value.filter(filterPredicates.active).length,
+  past: reservations.value.filter(filterPredicates.past).length,
+}))
 
 /**
  * Mensaje que se muestra cuando el filtro elegido no tiene reservas.
@@ -101,7 +118,7 @@ const emptyMessage = computed(() => {
   return 'Aún no tienes reservas'
 })
 
-async function setFilter(key: string) {
+async function setFilter(key: FilterKey) {
   activeFilter.value = key
 
   await nextTick()

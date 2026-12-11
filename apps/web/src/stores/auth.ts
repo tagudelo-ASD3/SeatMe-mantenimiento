@@ -1,6 +1,6 @@
 import { ref, computed } from 'vue'
 import { defineStore } from 'pinia'
-import api from '@/services/api'
+import http from '@/services/http'
 import { getProfile } from '@/services/users'
 
 /**
@@ -40,16 +40,35 @@ export const useAuthStore = defineStore('auth', () => {
     }
   }
 
+  /**
+   * Inicia la sesión del usuario y guarda el token devuelto por la API.
+   *
+   * El cliente `http` entrega el cuerpo de la respuesta ya convertido,
+   * por lo que el token se lee directamente del resultado.
+   *
+   * @param email - Correo del usuario.
+   * @param password - Contraseña del usuario.
+   */
   async function login(email: string, password: string) {
-    const response = await api.post('/auth/login', { email, password })
-    token.value = response.data.token
-    user.value = decodeToken(response.data.token)
-    localStorage.setItem('token', response.data.token)
+    const session = await http.post<{ token: string }>('/auth/login', { email, password })
+
+    token.value = session.token
+    user.value = decodeToken(session.token)
+    localStorage.setItem('token', session.token)
   }
 
+  /**
+   * Registra un nuevo usuario en el sistema.
+   *
+   * @param email - Correo del nuevo usuario.
+   * @param password - Contraseña del nuevo usuario.
+   * @param firstName - Nombre del nuevo usuario.
+   * @param lastName - Apellido del nuevo usuario.
+   *
+   * @returns El cuerpo de la respuesta de la API.
+   */
   async function register(email: string, password: string, firstName: string, lastName: string) {
-    const response = await api.post('/auth/register', { email, password, firstName, lastName })
-    return response
+    return http.post('/auth/register', { email, password, firstName, lastName })
   }
 
   function logout() {
